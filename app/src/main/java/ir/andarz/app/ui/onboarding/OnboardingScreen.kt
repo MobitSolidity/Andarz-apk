@@ -36,7 +36,6 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
@@ -248,10 +247,22 @@ private fun Promise(glyph: Glyph, text: String) {
     }
 }
 
+/** The welcome picture is 1170 by 1500 px. The winged sun in it is centred at 850 px from the top and the mark is laid on it. */
+private const val ART_WIDTH = 1170f
+private const val ART_HEIGHT = 1500f
+private const val ART_DISK_Y = 850f
+private const val ART_MARK_HEIGHT = 272f
+
+/** Closest the mark may come to the top of the window, in dp, when a very short window crops the sun away. */
+private const val MARK_TOP_MIN = 14f
+
 /**
- * An arch window (a half circle over 28 dp corners) onto the picture of the dawn in the mountains, a ring in the
- * colour of "allowed" 6 dp outside it, a soft glow in the sky and the mark of Andarz standing in it. The picture is
- * not interactive, so clipping it to the arch is safe (see `archSurface` for the case that is not).
+ * An arch window (a half circle over 28 dp corners) onto the picture of the welcome page: the winged sun of the old
+ * Persian kings, the symbol of wisdom, over a colonnade of Persepolis whose steps rise like the bars of a chart. A ring
+ * in the colour of "allowed" runs 6 dp outside the window and the mark of Andarz stands in the middle of the sun. The
+ * picture is cropped to the window and pinned to its bottom edge, so the mark is placed from the same scale and
+ * lands in the sun at every window height. The picture is not interactive, so clipping it to the arch is safe (see
+ * `archSurface` for the case that is not).
  */
 @Composable
 private fun DawnWindow(logoDescription: String, modifier: Modifier = Modifier) {
@@ -260,6 +271,11 @@ private fun DawnWindow(logoDescription: String, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier) {
         val top: Dp = maxWidth / 2
         val window = ArchShapes.arch(top, 28.dp)
+        // One pixel of the picture is `scale` dp (Crop). The sun sits ART_DISK_Y px from the top of the picture, which is
+        // pinned to the bottom edge of the window, and the mark is as tall as ART_MARK_HEIGHT px of it.
+        val scale = maxOf(maxWidth.value / ART_WIDTH, maxHeight.value / ART_HEIGHT)
+        val markHeight = (ART_MARK_HEIGHT * scale).dp
+        val markTop = (maxHeight.value - (ART_HEIGHT - ART_DISK_Y) * scale - markHeight.value / 2f).coerceAtLeast(MARK_TOP_MIN).dp
         Box(
             Modifier.fillMaxSize()
                 .drawBehind {
@@ -277,14 +293,10 @@ private fun DawnWindow(logoDescription: String, modifier: Modifier = Modifier) {
                 },
             ) {
                 Image(
-                    painterResource(R.drawable.art_dawn), contentDescription = null,
+                    painterResource(R.drawable.art_welcome), contentDescription = null,
                     contentScale = ContentScale.Crop, alignment = Alignment.BottomCenter, modifier = Modifier.fillMaxSize(),
                 )
-                Box(
-                    Modifier.align(Alignment.TopCenter).padding(top = 28.dp).size(160.dp)
-                        .background(Brush.radialGradient(listOf(MarkTeal.copy(alpha = 0.30f), Color.Transparent))),
-                )
-                AndarzMark(logoDescription, Modifier.align(Alignment.TopCenter).padding(top = 58.dp))
+                AndarzMark(logoDescription, Modifier.align(Alignment.TopCenter).padding(top = markTop), markHeight)
             }
         }
     }
@@ -292,8 +304,8 @@ private fun DawnWindow(logoDescription: String, modifier: Modifier = Modifier) {
 
 /** The mark: a tall alef (a leaning stem) with a saffron bar under it, drawn on the 28 by 74 grid of the board. */
 @Composable
-private fun AndarzMark(description: String, modifier: Modifier = Modifier) {
-    Canvas(modifier.size(width = 30.dp, height = 80.dp).semantics { contentDescription = description; role = Role.Image }) {
+private fun AndarzMark(description: String, modifier: Modifier = Modifier, height: Dp = 80.dp) {
+    Canvas(modifier.size(width = height * (30f / 80f), height = height).semantics { contentDescription = description; role = Role.Image }) {
         val s = size.width / 28f
         val dy = (size.height - 74f * s) / 2f
         fun x(v: Float) = (v - 40f) * s

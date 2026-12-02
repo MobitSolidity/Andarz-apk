@@ -703,6 +703,35 @@ no coin and falls back to its title and body. `MarketHost` also hands over the P
 The stop and snooze labels follow the board ("Stop", "Snooze 5 min"). The time left for the auto-stop bar and the
 figure runs of a text are plain functions with a JVM test (`AlarmMathTest`).
 
+### D-UI4 - A new welcome picture and ornament, from ancient Persia and the markets (appearance only)
+
+After using the build of D-UI3 the owner asked for two changes: the picture on the welcome page (a night mountain
+with a small lit house) must go and be replaced by an attractive picture from ancient Iran about finance and wisdom,
+and the hexagonal shapes inside the app must go and be replaced by another design that is ancient Iranian, modern and
+tied to today's financial markets. Data, engine, schema, navigation and behaviour are unchanged.
+
+- **Which shapes were meant (assumption):** the code and the art hold no hexagon. The only polygonal ornament was the
+  tile of eight-pointed stars (`art_tile_teal`, `art_tile_lapis`), shown on the advice card of Today and on the
+  constitution card of More, so that is what was replaced. If the owner meant another place, it is a small change.
+- **Welcome (`art_welcome.webp`, 1170 by 1500):** the winged sun of the Achaemenid kings (the farr; Ahura Mazda is
+  "the wise lord", so it stands for wisdom) rises over the colonnade of Persepolis. The steps under the columns rise
+  like the bars of a chart, a gold trend line runs over the capitals and ends in a last-price dot, the stone carries
+  wedge marks in the manner of Old Persian cuneiform, and the sun is crowned with gauge ticks. No house. The mark of
+  Andarz (the alef) stands in the middle of the sun: `DawnWindow` computes its place and size from the scale at which
+  the picture is cropped (Crop, bottom aligned), so it lands in the sun at every window height; the glow that used
+  to be drawn in code is part of the picture. A window too short to show the sun keeps the mark 14 dp from the top.
+- **Advice card (`art_frieze.webp`, 1800 by 300):** a frieze of twelve-petal rosettes, as on the walls of Persepolis,
+  between runs of candlesticks that climb from left to right (teal up, coral down) on a thin gold line.
+- **Constitution card (`art_emblem.webp`, 1024 square):** a coin with a pearled rim, a twelve-petal rosette and a
+  radial chart of bars inside it. It fits the small arch window as a round medal.
+- **Origin:** the three pictures are drawn by the scripts in `tools/art/` (SVG rendered in Chromium, saved as WebP at
+  quality 90 with light noise against banding on dark screens). No stock image, font or clip art is used, so there is
+  no third party licence to carry. `art_dawn`, `art_tile_teal` and `art_tile_lapis` are removed.
+- **Not changed:** the gate pictures (`art_gate_*`), the terrain map (`art_terrain`), the glyph set, the arch shapes,
+  the colours and the type of D-UI3.
+- **Verification:** compiled, unit tested, linted and guard checked by GitHub Actions on a throw-away branch, as in
+  D-UI3. Nothing was run on a device (`MANUAL_TEST.md`, P-1 to P-6).
+
 ## Owner request 0.12.0 — Myket and Bazaar, terms and privacy, every trader (decisions)
 
 ### D-95 — Package name `ir.mobitmaster.andarz`; Myket and Bazaar only

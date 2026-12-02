@@ -119,7 +119,7 @@ fun MoreScreen(entries: List<Pair<String, () -> Unit>>) {
     }
 }
 
-/** The constitution: a picture in a small arch window, the title and what the document holds. */
+/** The constitution: a round emblem (a rosette of Persepolis around a radial chart) in a small arch window, the title and what the document holds. */
 @Composable
 private fun ConstitutionCard(title: String, subtitle: String, onClick: () -> Unit) {
     val c = LocalAndarzColors.current
@@ -134,7 +134,7 @@ private fun ConstitutionCard(title: String, subtitle: String, onClick: () -> Uni
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            painterResource(R.drawable.art_tile_teal), contentDescription = null, contentScale = ContentScale.Crop,
+            painterResource(R.drawable.art_emblem), contentDescription = null, contentScale = ContentScale.Crop,
             modifier = Modifier.size(width = 96.dp, height = 104.dp).clip(window).drawWithContent {
                 drawContent()
                 drawOutline(window.createOutline(size, layoutDirection, this), ring, style = Stroke(1.dp.toPx()))

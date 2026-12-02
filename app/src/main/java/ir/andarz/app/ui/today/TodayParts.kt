@@ -651,13 +651,13 @@ internal fun NewTradeFab(label: String, enabled: Boolean, onClick: () -> Unit, m
     }
 }
 
-/** The advice of the day: a strip of the teal tile art, the label with a small crosshair, the quote in Naskh. */
+/** The advice of the day: a strip of the frieze (Persepolis rosettes between candles), the label with a small crosshair, the quote in Naskh. */
 @Composable
 internal fun AdviceCard(label: String, quote: String, modifier: Modifier = Modifier) {
     val c = LocalAndarzColors.current
     Column(modifier.fillMaxWidth().archSurface(RoundedCornerShape(24.dp), c.sf1, c.divider, c.edge, clipContent = true)) {
         Image(
-            painterResource(R.drawable.art_tile_teal), contentDescription = null, contentScale = ContentScale.Crop,
+            painterResource(R.drawable.art_frieze), contentDescription = null, contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxWidth().height(56.dp),
         )
         Column(Modifier.padding(start = 18.dp, top = 12.dp, end = 18.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
