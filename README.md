@@ -275,4 +275,6 @@ lose more than you expect; you alone are responsible for your decisions.
 
 Fonts: Peyda by [Fontiran](https://fontiran.com) (the licence of its author applies, see D-UI3),
 [IBM Plex Sans Arabic](https://github.com/IBM/plex) and Noto Naskh Arabic (SIL Open Font License 1.1).
+The pictures of the welcome page, the advice card and the constitution card are original work drawn by the scripts in
+[`tools/art`](tools/art) (D-UI4); no stock art is used.
 Third-party libraries are listed in the SBOM and in the app's licences screen.

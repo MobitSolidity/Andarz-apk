@@ -296,3 +296,13 @@ The release smoke S1–S18 lives in `TESTING.md` §3. Cases that check this audi
 | L-8 | `adb shell pm list packages | grep andarz` | `package:ir.mobitmaster.andarz` | pending |
 | L-9 | Open https://mobitsolidity.github.io/Andarz-apk/ | Persian and English texts identical to the app | done 2026-10-27: HTTP 200, byte-identical to docs/index.html (browser rendering on a phone still to check) |
 
+## New welcome picture and ornament (D-UI4, pending: needs a device)
+
+| Id | Steps | Expected | State |
+|---|---|---|---|
+| P-1 | Fresh install, accept the terms, look at the first onboarding page on a short (about 640 dp), a normal (about 800 dp) and a tall (about 900 dp) screen | The arch window shows the winged sun over the colonnade; no house; the alef stands in the middle of the sun at every height; the wing tips stay inside the window | pending |
+| P-2 | Rotate to landscape on the first page | The alef is not cut off at the top; the page still scrolls to the button | pending |
+| P-3 | Open Today with the advice of the day | A strip of rosettes and candlesticks above the quote; the quote stays readable; no star tiles anywhere | pending |
+| P-4 | Open More | The constitution card shows the round emblem inside the arch window; no square corners | pending |
+| P-5 | Switch between the dark and the light theme on the pages above | The pictures stay the same (they are dark by themselves); the ring and the cards follow the theme | pending |
+| P-6 | Turn TalkBack on and swipe over the pictures | The three pictures are not announced (decorative); the mark is announced with the logo description | pending |

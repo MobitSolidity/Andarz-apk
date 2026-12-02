@@ -13,6 +13,10 @@ build are in `RELEASE_NOTES.md`.
   chart, stats and alert rule; News with the next release, its countdown and two reminders, releases by day and the
   expired list; My coins; Alerts; and the full-screen price alarm (D-UI3, D-99).
 - About and the licences screen credit the fonts of the final look.
+- The welcome picture is new: the winged sun of ancient Persia over the columns of Persepolis, whose steps rise like
+  the bars of a chart; the house is gone. The mark of Andarz stands in the middle of the sun (D-UI4).
+- The eight-pointed star tiles on the advice card and the constitution card are replaced by a frieze of Persepolis
+  rosettes and candlesticks and by a round emblem (rosette and radial chart) (D-UI4).
 
 ### Tests
 - News logic (days, same-time slots, countdown, release figures), coin sheet logic, and the alarm's time left and
